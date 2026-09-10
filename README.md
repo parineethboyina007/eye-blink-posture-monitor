@@ -1,6 +1,4 @@
-I checked the actual repository structure and `main.py`. The project is a real-time webcam-based health monitor using MediaPipe/OpenCV, with blink detection, fatigue scoring, posture detection/calibration, alerts, a fatigue graph, auto-pause when the face is lost, and keyboard controls. 
 
-Replace your current `README.md` with this:
 
 ```markdown
 # 👁️ Eye Blink & Posture Health Monitor
