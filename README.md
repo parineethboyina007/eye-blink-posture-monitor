@@ -1,102 +1,126 @@
-
-
-```markdown
 # 👁️ Eye Blink & Posture Health Monitor
 
-A real-time computer vision application that monitors **eye blinking, fatigue, and sitting posture** through a webcam.
+> A real-time computer vision application that monitors **eye blinking, fatigue, and sitting posture** using a webcam.
 
-The system uses **MediaPipe Face Mesh + OpenCV** to analyze facial landmarks and provide real-time feedback while you work or study. It tracks blink activity, estimates fatigue, detects poor posture, provides alerts, and visualizes fatigue trends directly on the camera feed.
+Built with **Python, OpenCV, and MediaPipe Face Mesh**, the application analyzes facial landmarks in real time to detect blink activity, estimate fatigue, monitor posture, and provide timely alerts while you work or study.
+
+---
 
 ## ✨ Features
 
-- 👁️ **Real-Time Blink Detection**
-  - Detects eye blinks using facial landmarks.
-  - Tracks blink activity over time.
-  - Monitors eye-closure events.
+### 👁️ Real-Time Blink Detection
 
-- 🧠 **Fatigue Monitoring**
-  - Calculates a fatigue score from blink and eye-closure activity.
-  - Displays a real-time fatigue score from `0–100`.
-  - Tracks fatigue trends.
-  - Displays a fatigue history graph.
+- Detects eye blinks using facial landmarks
+- Tracks blink activity over time
+- Monitors eye-closure events
+- Uses real-time webcam processing
 
-- 🪑 **Posture Detection**
-  - Uses facial/body landmarks to analyze sitting posture.
-  - Detects poor posture in real time.
-  - Supports personal posture calibration.
-  - Provides an alert when bad posture is detected.
+### 🧠 Fatigue Monitoring
 
-- 🔔 **Smart Reminders**
-  - Adaptive fatigue reminders.
-  - Posture alerts.
-  - Configurable alert volume.
-  - Silent/mute mode.
+- Calculates a real-time fatigue score from blink and eye-closure activity
+- Displays a fatigue score from `0–100`
+- Tracks fatigue trends over time
+- Provides a visual fatigue history graph
 
-- ⏸️ **Automatic Pause**
-  - Automatically pauses monitoring when the user's face is not detected for a configurable period.
-  - Resumes automatically when the face is detected again.
+### 🪑 Posture Detection
 
-- 📊 **Live Monitoring Interface**
-  - Monitoring status
-  - Posture status
-  - Fatigue score
-  - Fatigue trend graph
-  - Face detection status
-  - Compact/minimal display mode
+- Analyzes facial/body landmarks to estimate sitting posture
+- Detects poor posture in real time
+- Supports personalized posture calibration
+- Provides alerts when poor posture is detected
 
-- ⌨️ **Keyboard Controls**
-  - Quick controls directly from the monitoring window.
+### 🔔 Smart Reminders
+
+- Adaptive fatigue reminders
+- Posture alerts
+- Adjustable alert volume
+- Silent/mute mode
+
+### ⏸️ Automatic Pause & Resume
+
+- Automatically pauses monitoring when the face is not detected
+- Resumes monitoring when the face becomes visible again
+- Prevents unnecessary processing when the user is away
+
+### 📊 Live Monitoring Interface
+
+The application provides a real-time monitoring dashboard showing:
+
+- Monitoring status
+- Posture status
+- Fatigue score
+- Fatigue trend graph
+- Face detection status
+- Compact/minimal display mode
+
+### ⌨️ Keyboard Controls
+
+Quick controls are available directly from the monitoring window for easy interaction.
+
+---
 
 ## 🧠 How It Works
 
-The application processes webcam frames continuously and passes them through a MediaPipe Face Mesh detector.
+The application continuously captures frames from the webcam and processes them using **MediaPipe Face Mesh** to extract facial landmarks.
+
+These landmarks are then used by separate modules for blink detection, fatigue analysis, and posture monitoring.
 
 ```text
-Webcam
-   │
-   ▼
-OpenCV Frame Capture
-   │
-   ▼
-MediaPipe Face Mesh
-   │
-   ├──────────────► Eye Landmarks
-   │                    │
-   │                    ▼
-   │              Blink Detection
-   │                    │
-   │                    ▼
-   │              Fatigue Analysis
-   │
-   └──────────────► Face/Posture Landmarks
-                        │
-                        ▼
-                  Posture Detection
-                        │
-                        ▼
-                 Alerts & Feedback
+                         ┌─────────────────┐
+                         │     Webcam      │
+                         └────────┬────────┘
+                                  │
+                                  ▼
+                         ┌─────────────────┐
+                         │ OpenCV Capture  │
+                         └────────┬────────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ MediaPipe Face Mesh │
+                       └──────────┬──────────┘
+                                  │
+                    ┌─────────────┴─────────────┐
+                    │                           │
+                    ▼                           ▼
+            ┌───────────────┐          ┌─────────────────┐
+            │ Eye Landmarks │          │ Face/Posture    │
+            │               │          │ Landmarks       │
+            └───────┬───────┘          └────────┬────────┘
+                    │                           │
+                    ▼                           ▼
+            ┌───────────────┐          ┌─────────────────┐
+            │ Blink         │          │ Posture         │
+            │ Detection     │          │ Detection       │
+            └───────┬───────┘          └────────┬────────┘
+                    │                           │
+                    ▼                           │
+            ┌───────────────┐                   │
+            │ Fatigue       │                   │
+            │ Analysis      │                   │
+            └───────┬───────┘                   │
+                    │                           │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ Alerts & Feedback   │
+                       └─────────────────────┘
 ```
 
-The main application coordinates separate modules for:
-
-- Camera input
-- Face landmark detection
-- Blink detection
-- Fatigue scoring
-- Posture analysis
-- Reminders and alerts
-
-This modular structure keeps the computer-vision components separated and easier to maintain.
+---
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |------------|---------|
-| **Python** | Core application |
-| **OpenCV** | Webcam capture and real-time UI |
-| **MediaPipe** | Face landmark detection |
-| **NumPy** | Numerical and landmark processing |
-| **Plyer** | Desktop notifications |
+| **Python** | Core application logic |
+| **OpenCV** | Webcam capture and real-time image processing |
+| **MediaPipe Face Mesh** | Facial landmark detection |
+| **NumPy** | Numerical and landmark calculations |
+| **Plyer** | Desktop notifications and alerts |
+
+---
 
 ## 📁 Project Structure
 
@@ -119,47 +143,31 @@ eye-blink-posture-monitor/
     └── utils.py
 ```
 
-### Module Overview
+### 📦 Module Overview
 
-**`main.py`**
-- Runs the main monitoring loop.
-- Connects the camera, face mesh, blink detector, fatigue analyzer, posture detector, and reminder system.
-- Handles the real-time interface and keyboard controls.
+| File | Responsibility |
+|------|----------------|
+| `main.py` | Main application loop and component integration |
+| `camera.py` | Webcam initialization and frame capture |
+| `face_mesh.py` | MediaPipe Face Mesh processing |
+| `blink_detector.py` | Eye landmark processing and blink detection |
+| `fatigue.py` | Fatigue scoring and fatigue history |
+| `posture.py` | Posture analysis and calibration |
+| `reminder.py` | Alerts, reminders, volume, and silent mode |
+| `utils.py` | Supporting utility functions |
 
-**`src/camera.py`**
-- Handles webcam initialization, frame capture, and camera release.
-
-**`src/face_mesh.py`**
-- Handles MediaPipe Face Mesh processing and facial landmark extraction.
-
-**`src/blink_detector.py`**
-- Processes eye landmarks and tracks blink/eye-closure activity.
-
-**`src/fatigue.py`**
-- Calculates fatigue scores.
-- Maintains fatigue history.
-- Determines fatigue trends.
-
-**`src/posture.py`**
-- Analyzes posture from detected landmarks.
-- Supports posture calibration.
-
-**`src/reminder.py`**
-- Handles posture alerts, fatigue reminders, volume settings, and silent mode.
-
-**`src/utils.py`**
-- Contains supporting utility functions.
+---
 
 ## 🚀 Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/parineethboyina007/eye-blink-posture-monitor.git
 cd eye-blink-posture-monitor
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 #### macOS / Linux
 
@@ -175,28 +183,21 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The project currently requires:
-
-```text
-opencv-python
-mediapipe
-numpy
-plyer
-```
-
-### 4. Run the application
+### 4. Run the Application
 
 ```bash
 python main.py
 ```
 
-Make sure your webcam is available and accessible to Python.
+> **Note:** Camera access must be enabled for the application to work.
+
+---
 
 ## 🎮 Controls
 
@@ -210,44 +211,53 @@ Make sure your webcam is available and accessible to Python.
 | `M` | Toggle silent mode |
 | `Q` | Quit application |
 
-### Posture Calibration
+---
 
-When the application starts, sit in your normal upright position.
+## 🪑 Posture Calibration
 
-The interface displays:
+The application supports personalized posture calibration.
+
+1. Start the application.
+2. Sit in your normal upright position.
+3. Make sure your face is clearly visible.
+4. Press **`S`** to calibrate your posture.
+5. The calibrated position becomes the reference for posture monitoring.
+
+This allows the system to adapt to the user's natural sitting position instead of relying entirely on a fixed posture threshold.
+
+---
+
+## 📊 Monitoring
+
+During operation, the application provides real-time feedback about:
 
 ```text
-Sit straight and press S to calibrate posture
+┌─────────────────────────────────┐
+│   Eye Blink & Posture Monitor   │
+├─────────────────────────────────┤
+│ Status   : MONITORING           │
+│ Posture  : GOOD                 │
+│ Fatigue  : 25 / 100             │
+│ Face     : DETECTED              │
+│ Graph    : ON                   │
+└─────────────────────────────────┘
 ```
 
-Press **`S`** while your face is detected to establish your reference posture.
+The interface is designed to provide useful feedback without interrupting the user's workflow.
 
-## 📊 Monitoring Interface
+---
 
-The live interface displays:
+## 🔔 Alert System
 
-```text
-Eye Blink & Posture Health Monitor
+The application provides alerts when potentially unhealthy patterns are detected.
 
-Status: MONITORING
-Posture: GOOD
-Fatigue: 25/100
-Graph: ON
-```
+### Posture Alerts
 
-A status indicator shows whether the application is actively monitoring or has automatically paused because no face has been detected.
+When poor posture is detected, the application can notify the user to correct their sitting position.
 
-## 🔔 Alerts
+### Fatigue Alerts
 
-The application provides feedback when unhealthy behavior is detected.
-
-### Posture Alert
-
-When poor posture is detected, the application can trigger a posture reminder.
-
-### Fatigue Reminder
-
-Fatigue is periodically calculated from recent blink and eye-closure activity. The reminder system can provide feedback based on the fatigue score and trend.
+The system evaluates recent blink and eye-closure activity to estimate fatigue and can provide reminders when fatigue levels increase.
 
 ### Silent Mode
 
@@ -257,31 +267,35 @@ Press:
 M
 ```
 
-to toggle silent mode.
+to toggle silent mode and disable audible alerts.
+
+---
 
 ## 🔒 Privacy
 
-The application is designed as a local computer-vision application.
+This project is designed as a **local computer vision application**.
 
-Camera frames are processed by the application for real-time monitoring and are not intentionally uploaded to a remote server by this project.
+- Webcam frames are processed locally by the application.
+- No cloud backend is required.
+- No account is required to run the application.
+- The project does not intentionally upload webcam footage to a remote server.
 
-No account or cloud backend is required to run the application.
+> **Important:** Camera access is required for real-time monitoring.
 
-> **Note:** Camera access is required for the application to function.
+---
 
 ## 🎯 Use Cases
 
-This project can be useful for people who spend long periods working or studying at a computer.
-
-Potential use cases include:
+The project can be used for digital wellness and computer-vision experimentation during:
 
 - 💻 Software development
 - 📚 Studying
 - 🧑‍💻 Remote work
-- 🎮 Long computer sessions
 - 📝 Online learning
-- 🖥️ Digital wellness experiments
-- 🔬 Computer vision research and experimentation
+- 🖥️ Long computer sessions
+- 🔬 Computer vision experimentation
+
+---
 
 ## 🧪 Computer Vision Concepts
 
@@ -294,44 +308,79 @@ This project demonstrates practical applications of:
 - Real-time video processing
 - Posture analysis
 - Fatigue estimation
-- Event-based alerts
 - Personal calibration
+- Event-based alerts
 - Real-time visualization
 
-## 🔧 Future Improvements
+---
 
-Possible future improvements include:
+## 🔮 Future Improvements
 
 - [ ] Personalized blink-rate baselines
 - [ ] Improved posture classification
 - [ ] Distance-from-screen estimation
 - [ ] 20-20-20 break reminders
-- [ ] Session statistics and reports
+- [ ] Session statistics
 - [ ] Historical fatigue analytics
-- [ ] Configurable thresholds
+- [ ] Configurable detection thresholds
 - [ ] Multi-user calibration
 - [ ] System tray support
-- [ ] Cross-platform notification improvements
-- [ ] More robust detection under different lighting conditions
+- [ ] Improved cross-platform notifications
+- [ ] Better detection under varying lighting conditions
+
+---
 
 ## ⚠️ Limitations
 
-This project is intended as a **computer-vision and digital-wellness project**, not as a medical diagnostic system.
+This project is intended for **computer vision and digital wellness purposes** and is **not a medical diagnostic system**.
 
-Detection accuracy can vary depending on:
+Detection accuracy may vary depending on:
 
 - Camera quality
 - Lighting conditions
 - Face orientation
 - Camera position
-- Occlusion
 - Distance from the camera
-- Individual differences in facial features
+- Facial occlusion
+- Individual facial characteristics
 
-The fatigue score is an algorithmic estimate based on observed blink and eye-closure behavior and should not be interpreted as a medical measurement.
+The fatigue score is an algorithmic estimate based on observed blink and eye-closure behavior. It should **not** be interpreted as a medical measurement.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Commit your changes
+5. Open a pull request
+
+---
 
 ## 📄 License
 
-This project is open source. See the repository for licensing information.
+See the repository for licensing information.
 
-```
+---
+
+## 👨‍💻 Author
+
+### Parineeth Boyina
+
+Computer Science Student interested in **AI, Computer Vision, Software Development, and building practical technology projects**.
+
+**GitHub:**  
+https://github.com/parineethboyina007
+
+---
+
+## ⭐ Support
+
+If you find this project useful or interesting, consider giving the repository a ⭐ **Star**!
+
+---
