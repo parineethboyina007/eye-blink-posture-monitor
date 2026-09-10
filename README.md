@@ -1,4 +1,4 @@
-### Eye Blink & Posture Health Monitor
+# 👁️ Eye Blink & Posture Health Monitor
 
 > A real-time computer vision application that monitors **eye blinking, fatigue, and sitting posture** using a webcam.
 
